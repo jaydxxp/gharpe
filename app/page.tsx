@@ -198,15 +198,23 @@ const SalonBookingApp: React.FC = () => {
             Salons in {KARNATAKA_CITIES[selectedCity].name}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SALONS_DATA.map((salon) => (
-              <div key={salon.id} className="bg-white rounded-2xl shadow-md">
-                <img src={salon.imageUrl} className="h-48 w-full object-cover" />
-                <div className="p-4">
-                  <h3 className="font-bold">{salon.name}</h3>
-                  ⭐ {salon.rating}
-                </div>
-              </div>
-            ))}
+            {SALONS_DATA.map((salon) => {
+              const slug = salon.name.toLowerCase().replace(/\s+/g, "-");
+              return (
+                <button
+                  key={salon.id}
+                  type="button"
+                  onClick={() => router.push(`/salon/${slug}`)}
+                  className="bg-white rounded-2xl shadow-md overflow-hidden text-left cursor-pointer hover:shadow-lg transition"
+                >
+                  <img src={salon.imageUrl} className="h-48 w-full object-cover" />
+                  <div className="p-4">
+                    <h3 className="font-bold">{salon.name}</h3>
+                    ⭐ {salon.rating}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
 
@@ -216,15 +224,23 @@ const SalonBookingApp: React.FC = () => {
             Spas in {KARNATAKA_CITIES[selectedCity].name}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {SPAS_DATA.map((spa) => (
-              <div key={spa.id} className="bg-white rounded-2xl shadow-md">
-                <img src={spa.imageUrl} className="h-48 w-full object-cover" />
-                <div className="p-4">
-                  <h3 className="font-bold">{spa.name}</h3>
-                  ⭐ {spa.rating}
-                </div>
-              </div>
-            ))}
+            {SPAS_DATA.map((spa) => {
+              const slug = spa.name.toLowerCase().replace(/\s+/g, "-");
+              return (
+                <button
+                  key={spa.id}
+                  type="button"
+                  onClick={() => router.push(`/salon/${slug}`)}
+                  className="bg-white rounded-2xl shadow-md overflow-hidden text-left cursor-pointer hover:shadow-lg transition"
+                >
+                  <img src={spa.imageUrl} className="h-48 w-full object-cover" />
+                  <div className="p-4">
+                    <h3 className="font-bold">{spa.name}</h3>
+                    ⭐ {spa.rating}
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </section>
       </main>
